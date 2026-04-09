@@ -42,12 +42,12 @@ The Opportunistic Network Environment (The ONE) is a simulation framework specif
 ```
 
 ### What I am Doing Here
-In this repository, I have customized the simulator for my research needs by introducing three main modifications:
-1. Translating core concepts into High-Level logical explanations natively.
-2. Injecting `External Traces` (Real-world datasets like CRAWDAD Haggle Infocom) via `ExternalEventsQueue` and `StationaryMovement`.
-3. Creating two new experimental Academic Routing Protocols:
-   - **`JournalHopRouter`**: Drops messages exceeding a specified Hop Count limit to lower Overhead.
-   - **`JournalAgeRouter`**: Drops messages lingering in the network beyond a specific age to manage Buffer bloat.
+Currently, this repository serves as my primary learning environment to deeply understand Java OOP concepts, routing limits, and various DTN (Delay Tolerant Network) routing algorithms. While the ultimate goal is to build a solid foundation for my upcoming undergraduate thesis (Skripsi), my current focus revolves around exploring, experimenting, and benchmarking. So far, my learning journey includes:
+1. Studying and translating core simulation concepts into highly readable technical documentation.
+2. Learning to inject and validate `External Traces` (Real-world datasets like CRAWDAD Haggle Infocom) natively.
+3. Experimenting with Java Object-Oriented inheritance by creating testbed Routing Protocols:
+   - **`JournalHopRouter`**: Learning hop-count limits to manage packet overhead.
+   - **`JournalAgeRouter`**: Experimenting with TTL/Age time logic to understand buffer bloat management.
 
 ---
 ---
@@ -92,9 +92,9 @@ The Opportunistic Network Environment (The ONE) adalah kerangka simulasi canggih
 ```
 
 ### Apa yang Saya Lakukan di Repositori ini?
-Di proyek ini, saya memodifikasi kode fundamental simulator dan merakit ekosistem riset yang layak diterbitkan dalam makalah jurnal, yaitu:
-1. Menyusun dokumentasi rahasia (*Cheat Sheet*) dan bedah logika memori `bufferSize`.
-2. Sukses menelan *External Traces* dari Universitas Top MIT / Haggle Cambridge (`ExternalEventsQueue`) tanpa *Crash*.
-3. Mendesain 2 buah algoritma *Router* khusus buatan sendiri:
-   - **`JournalHopRouter`**: Memotong laju pesan (Membunuh transfer) yang sudah melompat tangan ke tangan (Hop) terlalu jauh demi mencegah kemubaziran pengulangan paket.
-   - **`JournalAgeRouter`**: Router berdarah dingin yang langsung mencekik (Drop/Denied) pesan yang sudah membusuk di alam simulasi lebih dari durasi detik kritis, menyelamatkan kemacetan alat tujuan.
+Saat ini, repositori ini murni berfungsi sebagai lingkungan ruang belajar pribadi saya. Tujuan jangka panjangnya memang dipersiapkan sebagai bahan pengerjaan **Skripsi / Tugas Akhir** kelak, namun untuk tahapan sekarang, saya berfokus untuk menjelajahi berbagai macam algoritma *Routing*, melakukan simulasi pengujian logika, dan beradaptasi pada kode *Java OOP*. Jejak pembelajaran saya sejauh ini:
+1. Membedah logika parameter memori kompleks (seperti *bufferSize*) menjadi ringkasan yang ramah mahasiswa.
+2. Belajar merangkai simulasi berstandar pengujian dunia nyata lewat injeksi *External Traces* dari Universitas Top MIT / Haggle Cambridge.
+3. Bereksperimen membangun modifikasi 2 buah tipe *Router* eksperimen untuk pembelajaran:
+   - **`JournalHopRouter`**: Latihan manipulasi transmisi pesan (Hop Limit) demi mencekik kemubaziran ukuran.
+   - **`JournalAgeRouter`**: Latihan pembatasan ruang tas (*Buffer Management*) dengan menolak pesan yang basi termakan durasi waktu simulasi.
