@@ -1,0 +1,34 @@
+# [PENJELASAN SETELAN] Skenario Uji 1: Memakai Jurnal Hop-Count Limit
+Scenario.name = uji_jurnal_hop
+Scenario.simulateConnections = true # Mutlak untuk deteksi radio pasif tabrakan
+Scenario.updateInterval = 1.0 # Hitungan detik interval alam Haggle
+Scenario.endTime = 60000 
+
+btInterface.type = SimpleBroadcastInterface
+btInterface.transmitSpeed = 250k
+btInterface.transmitRange = 10
+
+Scenario.nrofHostGroups = 1
+
+Group.movementModel = StationaryMovement
+# [INISIASI ANGKA & KATA SANDI] Menyambungkan argumen .TXT ini menuju kelas kodingan Java yang kita buat!
+Group.router = JournalHopRouter 
+Group.bufferSize = 5M
+Group.nrofInterfaces = 1
+Group.interface1 = btInterface
+Group.nrofHosts = 50 
+
+Events.nrof = 2
+Events1.class = ExternalEventsQueue
+Events1.filePath = Haggle3-Infocom5.txt
+Events2.class = MessageEventGenerator
+Events2.interval = 50,150 
+Events2.size = 500,1k 
+Events2.hosts = 0,40
+Events2.prefix = HOP_MSG_ # Penanda kode jejak paket di log pelaporan (Prefix/Awalan huruf)
+
+MovementModel.worldSize = 1000, 1000
+MovementModel.rngSeed = 1
+Report.nrofReports = 1
+Report.reportDir = reports/
+Report.report1 = MessageStatsReport

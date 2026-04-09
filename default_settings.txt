@@ -1,93 +1,75 @@
 #
 # Default settings for the simulation
+# PENGATURAN BAWAAN UNTUK SIMULATOR (HIGH-LEVEL LOGIC)
+# File ini adalah "Blueprint". Apapun parameter matematis yang akan di proses memori Java dimulai dari pengaturan ini.
 #
 
-## Scenario settings
+## Scenario settings (PENGATURAN UMUM LINGKUNGAN)
+# Menentukan dimensi waktu, ruang, dan skala dari simulasi.
 Scenario.name = default_scenario
-Scenario.simulateConnections = true
-Scenario.updateInterval = 0.1
-# 43200s == 12h
+Scenario.simulateConnections = true # HARUS AKTIF! Tanpa ini, sinyal koneksi di playfield dimatikan (hanya lihat orang gerak)
+Scenario.updateInterval = 0.1 # Angka ketelitian memori waktu. Tiap 0.1 Detik simulasi, Java melakukan Update status.
+# 43200s == 12h (Total batas usia akhir simulasi)
 Scenario.endTime = 43200
 
-## Interface-specific settings:
-# type : which interface class the interface belongs to
-# For different types, the sub-parameters are interface-specific
-# For SimpleBroadcastInterface, the parameters are:
-# transmitSpeed : transmit speed of the interface (bytes per second)
-# transmitRange : range of the interface (meters)
+## Interface-specific settings (SPESIFIKASI ALAT KOMUNIKASI / RADIO TRANSMISI)
+# Nanti antena berantai ini dipasang ke konfigurasi Grup Node di pengaturan bawah.
+# transmitSpeed : Kecepatan bandwidth transfer pesan antar Router perangkat
+# transmitRange : Cakupan jari-jari kekuatan tembak sinyal udara radio (dalam meter)
 
-# "Bluetooth" interface for all nodes
+# Cetakan Antena "Bluetooth" standar untuk manusia/kendaraan kecil:
 btInterface.type = SimpleBroadcastInterface
-# Transmit speed of 2 Mbps = 250kBps
 btInterface.transmitSpeed = 250k
 btInterface.transmitRange = 10
 
-# High speed, long range, interface for group 4
+# Cetakan Antena "Cepat" untuk tiang pemancar jarak jauh atau Kereta Kota:
 highspeedInterface.type = SimpleBroadcastInterface
 highspeedInterface.transmitSpeed = 10M
 highspeedInterface.transmitRange = 1000
 
-# Define 6 different node groups
+# Total ada 6 faksi/kelompok (Group) yang akan meramaikan playfield peta
 Scenario.nrofHostGroups = 6
 
-## Group-specific settings:
-# groupID : Group's identifier. Used as the prefix of host names
-# nrofHosts: number of hosts in the group
-# movementModel: movement model of the hosts (valid class name from movement package)
-# waitTime: minimum and maximum wait times (seconds) after reaching destination
-# speed: minimum and maximum speeds (m/s) when moving on a path
-# bufferSize: size of the message buffer (bytes)
-# router: router used to route messages (valid class name from routing package)
-# activeTimes: Time intervals when the nodes in the group are active (start1, end1, start2, end2, ...)
-# msgTtl : TTL (minutes) of the messages created by this host group, default=infinite
-
-## Group and movement model specific settings
-# pois: Points Of Interest indexes and probabilities (poiIndex1, poiProb1, poiIndex2, poiProb2, ... )
-#       for ShortestPathMapBasedMovement
-# okMaps : which map nodes are OK for the group (map file indexes), default=all
-#          for all MapBasedMovent models
-# routeFile: route's file path - for MapRouteMovement
-# routeType: route's type - for MapRouteMovement
-
-
-# Common settings for all groups
+## Group-specific settings (PENGATURAN PERILAKU KELOMPOK/FAKSI)
+# Ini adalah pengaturan "Rakyat Biasa" pelopor yang berlaku mutlak untuk SEMUA grup. 
+# movementModel: Logika jalan (Acak, Terstruktur, Bebas, dll)
+# router: Algoritma transmisi paket data jaringan inti (Sangat krusial untuk dirubah-rubah)
+# speed & waitTime : Atribut mekanik fisik pergerakan manusia
 Group.movementModel = ShortestPathMapBasedMovement
 Group.router = EpidemicRouter
-Group.bufferSize = 5M
-Group.waitTime = 0, 120
-# All nodes have the bluetooth interface
+Group.bufferSize = 5M # Kapasitas penyimpanan pesan tunda sementara
+Group.waitTime = 0, 120 # Jeda istirahat (Diam di tempat 0 s/d 120 detik saat sampai tujuan rute)
 Group.nrofInterfaces = 1
 Group.interface1 = btInterface
-# Walking speeds
-Group.speed = 0.5, 1.5
-# Message TTL of 300 minutes (5 hours)
-Group.msgTtl = 300
+Group.speed = 0.5, 1.5 # Kecepatan berjalan pelan
+Group.msgTtl = 300 # Umur kedaluwarsa pesannya: 300 Menit (5 jam). Tembus itu, file di-drop otomatis oleh memori
+Group.nrofHosts = 40 # Standar kepadatan warganya 40 orang per grup
 
-Group.nrofHosts = 40
+# --- TIMPA PENGATURAN UNTUK GRUP KHUSUS (OVERRIDING LOGIC) ---
 
-# group1 (pedestrians) specific settings
+# group1 (pejalan kaki biasa - pakai pengaturan base yang 40 populasi tadi)
 Group1.groupID = p
 
-# group2 specific settings
+# group2 (Mobil / Kendaraan roda 4)
 Group2.groupID = c
-# cars can drive only on roads
-Group2.okMaps = 1
-# 10-50 km/h
-Group2.speed = 2.7, 13.9
+Group2.okMaps = 1 # Melarang masuk gang: Hanya boleh melintasi jalan batas peta utama berID "1" (jalan aspal)
+Group2.speed = 2.7, 13.9 # Kecepatannya jauh lebih cepat (10-50 km/h)
 
-# another group of pedestrians
+# group3 (Pejalan Kaki tipe 2)
 Group3.groupID = w
 
-# The Tram groups
+# group 4, 5, 6 (Kendaraan Terjadwal / Trams Massal)
+# Rutenya Terkunci! Menggunakan rute kereta API khusus bolak balik. 
+# BufferSize dibengkakkan 10 lipat menjadi 50MB karena dia pembawa massal log event jembatan rute.
 Group4.groupID = t
 Group4.bufferSize = 50M
-Group4.movementModel = MapRouteMovement
-Group4.routeFile = data/tram3.wkt
-Group4.routeType = 1
+Group4.movementModel = MapRouteMovement # Override logika rute ke mode "Korsel / Transportasi Kota"
+Group4.routeFile = data/tram3.wkt # Jalurnya membaca letak titik rel kereta dari teks geospasial
+Group4.routeType = 1 # Kode 1 Artinya Trayek Melingkar (Muter terus kota - CircleRoute)
 Group4.waitTime = 10, 30
 Group4.speed = 7, 10
-Group4.nrofHosts = 2
-Group4.nrofInterfaces = 2
+Group4.nrofHosts = 2 # Di grup transportasi tram nomer 4 ini hanya ada "2 Buah" mobil saja
+Group4.nrofInterfaces = 2 # Punya dua radio ganda (Bluetooth + Sinyal Jauh Kuat)
 Group4.interface1 = btInterface
 Group4.interface2 = highspeedInterface
 
@@ -95,7 +77,7 @@ Group5.groupID = t
 Group5.bufferSize = 50M
 Group5.movementModel = MapRouteMovement
 Group5.routeFile = data/tram4.wkt
-Group5.routeType = 2
+Group5.routeType = 2 # Kode 2 Artinya Trayek Bolak-Balik (Bumper ke Bumper)
 Group5.waitTime = 10, 30
 Group5.speed = 7, 10
 Group5.nrofHosts = 2
@@ -110,73 +92,49 @@ Group6.speed = 7, 10
 Group6.nrofHosts = 2
 
 
-## Message creation parameters
-# How many event generators
-Events.nrof = 1
-# Class of the first event generator
-Events1.class = MessageEventGenerator
-# (following settings are specific for the MessageEventGenerator class)
-# Creation interval in seconds (one new message every 25 to 35 seconds)
-Events1.interval = 25,35
-# Message sizes (500kB - 1MB)
-Events1.size = 500k,1M
-# range of message source/destination addresses
-Events1.hosts = 0,126
-# Message ID prefix
-Events1.prefix = M
+## Message creation parameters (PEMBANGKITAN EVENT / SUMBER DATA)
+# Di sinilah pusat skenario masalah simulasi dibuat. Harus ada lalu-lintas data!
+Events.nrof = 1 # Ada 1 modul pembangkit "Gangguan/Tugas" transmisi
+Events1.class = MessageEventGenerator 
+Events1.interval = 25,35 # Secara acak menembakkan kewajiban rute tiap 25 - 35 detik
+Events1.size = 500k,1M # Bobot beban tes memorinya: Sangat berat bagi Bluetooth standar
+Events1.hosts = 0,126 # Akan diserahkan tanggungawab pemrosesannya kepada rentang populasi yang tersedia
+Events1.prefix = M # Pesan akan diberikan nama label depannya "M" (M1, M2, dll) untuk ditrack/dicari di laporan
 
+## Movement model settings (SETELAN ENGINE PERGERAKAN INTI)
+MovementModel.rngSeed = 1 # Titik jangkar random (Seed). Jika tak dipindah angkanya, rutinitas arah simulasinya pasti presisi selamanya
+MovementModel.worldSize = 4500, 3400 # Ukuran tanah peta (Meter panjang X meter luas) untuk memandu komputasi kalkulasi titik singgung
+MovementModel.warmup = 1000 # Fase waktu tunggu menenangkan kekacauan. Tunggu orang tersebar acak rata ke seluruh kota, baru boleh catat data.
 
-## Movement model settings
-# seed for movement models' pseudo random number generator (default = 0)
-MovementModel.rngSeed = 1
-# World's size for Movement Models without implicit size (width, height; meters)
-MovementModel.worldSize = 4500, 3400
-# How long time to move hosts in the world before real simulation
-MovementModel.warmup = 1000
-
-## Map based movement -movement model specific settings
+## Map based movement (PEMANGGILAN BERKAS PETA VEKTOR JALUR MATI)
 MapBasedMovement.nrofMapFiles = 4
-
 MapBasedMovement.mapFile1 = data/roads.wkt
 MapBasedMovement.mapFile2 = data/main_roads.wkt
 MapBasedMovement.mapFile3 = data/pedestrian_paths.wkt
 MapBasedMovement.mapFile4 = data/shops.wkt
 
-## Reports - all report names have to be valid report classes
-
-# how many reports to load
-Report.nrofReports = 2
-# length of the warm up period (simulated seconds)
-Report.warmup = 0
-# default directory of reports (can be overridden per Report with output setting)
-Report.reportDir = reports/
-# Report classes to load
-Report.report1 = MessageStatsReport
-Report.report2 = ContactTimesReport
+## Reports (LAPORAN STATISTIK AKHIR RISIKO DAN KINERJA)
+Report.nrofReports = 2 # Ingin mencetak 2 dokumen di terminal hasil
+Report.warmup = 0 # Berbeda dengan pemanasan gerak, pemanasan analitik ini diukur dari detik ke 0 mulai awal sekali
+Report.reportDir = reports/ # Tempat repositori berlabuhnya laporan akhir teks statik (.CSV atau .TXT)
+Report.report1 = MessageStatsReport # Pemanggil kelas penganalisis lalu lintas
+Report.report2 = ContactTimesReport # Pemanggil kelas waktu kontak antar alat
 
 ## Default settings for some routers settings
+# Parameter matematis/aturan spesifik yang dibutuhkan metode turunan Routing (Contohnya the PROPHET / Spray L.)
 ProphetRouter.secondsInTimeUnit = 30
-SprayAndWaitRouter.nrofCopies = 6
+SprayAndWaitRouter.nrofCopies = 6 # Pada mode Spray and Wait, dilarang menyebarkan duplikat beban pesan lebih dari 6 turunan agar irit Bandwidth
 SprayAndWaitRouter.binaryMode = true
 
-## Optimization settings -- these affect the speed of the simulation
-## see World class for details.
-Optimization.cellSizeMult = 5
+## Optimization settings (KECEPATAN ENGINE PEMROSES)
+# Penting bagi efisiensi RAM sistem Windows PC anda sendiri dalam menyeimbangkan grafis dan logika (Grid Matriks Spasial Spacing)
+Optimization.cellSizeMult = 5 
 Optimization.randomizeUpdateOrder = true
 
-
-## GUI settings
-
-# GUI underlay image settings
-GUI.UnderlayImage.fileName = data/helsinki_underlay.png
-# Image offset in pixels (x, y)
-GUI.UnderlayImage.offset = 64, 20
-# Scaling factor for the image
-GUI.UnderlayImage.scale = 4.75
-# Image rotation (radians)
+## GUI settings (SETTING TATA GRAFIK KANVAS)
+# Mengatur estetik pemaparan presentasinya.
+GUI.UnderlayImage.fileName = data/helsinki_underlay.png # Menyisipkan peta gambar Finlandia
+GUI.UnderlayImage.offset = 64, 20 # Penggeseran penyesuaian sumbu X Y
+GUI.UnderlayImage.scale = 4.75 # Pembesaran persentasi skala (Zoom kanvas)
 GUI.UnderlayImage.rotate = -0.015
-
-# how many events to show in the log panel (default = 30)
-GUI.EventLogPanel.nrofEvents = 100
-# Regular Expression log filter (see Pattern-class from the Java API for RE-matching details)
-#GUI.EventLogPanel.REfilter = .*p[1-9]<->p[1-9]$
+GUI.EventLogPanel.nrofEvents = 100 # Jumlah riwayat tumpukan antrean kejadian tabrakan jaringan yang boleh direkam ke UI bawah

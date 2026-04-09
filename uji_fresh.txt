@@ -1,0 +1,33 @@
+Scenario.name = test_fresh_router
+Scenario.simulateConnections = true
+Scenario.updateInterval = 1.0
+Scenario.endTime = 60000 
+
+btInterface.type = SimpleBroadcastInterface
+btInterface.transmitSpeed = 250k
+btInterface.transmitRange = 10
+
+Scenario.nrofHostGroups = 1
+
+Group.movementModel = StationaryMovement
+# KUNCI PERCOBAAN 1: MEMANGGIL ARSITEKTUR KELAS FRESH
+Group.router = FreshRouter
+Group.bufferSize = 5M
+Group.nrofInterfaces = 1
+Group.interface1 = btInterface
+Group.nrofHosts = 50 
+
+Events.nrof = 2
+Events1.class = ExternalEventsQueue
+Events1.filePath = Haggle3-Infocom5.txt
+Events2.class = MessageEventGenerator
+Events2.interval = 50,150 
+Events2.size = 500,1k 
+Events2.hosts = 0,40
+Events2.prefix = FRESH_
+
+MovementModel.worldSize = 1000, 1000
+MovementModel.rngSeed = 1
+Report.nrofReports = 1
+Report.reportDir = reports/
+Report.report1 = MessageStatsReport
