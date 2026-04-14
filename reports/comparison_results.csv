@@ -1,0 +1,11 @@
+Scenario,Router,Metric,Value,Unit,Description
+epidemic_comparison,Epidemic,Delivery Ratio,0.0000,%,[Delivery Ratio | Persentase pesan yang berhasil terkirim ke tujuan]
+epidemic_comparison,Epidemic,Drop Rate,91.7519,%,[Drop Rate | Persentase pesan yang di-drop (buffer penuh / TTL habis)]
+epidemic_comparison,Epidemic,Overhead Ratio,NaN,x,[Overhead Ratio | Rasio pesan redundan vs pesan terkirim (efisiensi jaringan)]
+epidemic_comparison,Epidemic,Avg Latency,NaN,s,[Avg Latency | Rata-rata waktu tunda pengiriman pesan (detik)]
+epidemic_comparison,Epidemic,Avg Hop Count,NaN,hops,[Avg Hop Count | Rata-rata jumlah lompatan pesan dari sumber ke tujuan]
+prophet_comparison,PRoPHET,Delivery Ratio,43.7457,%,[Delivery Ratio | Persentase pesan yang berhasil terkirim ke tujuan]
+prophet_comparison,PRoPHET,Drop Rate,1693.7116,%,[Drop Rate | Persentase pesan yang di-drop (buffer penuh / TTL habis)]
+prophet_comparison,PRoPHET,Overhead Ratio,37.5141,x,[Overhead Ratio | Rasio pesan redundan vs pesan terkirim (efisiensi jaringan)]
+prophet_comparison,PRoPHET,Avg Latency,2116.5237,s,[Avg Latency | Rata-rata waktu tunda pengiriman pesan (detik)]
+prophet_comparison,PRoPHET,Avg Hop Count,2.4422,hops,[Avg Hop Count | Rata-rata jumlah lompatan pesan dari sumber ke tujuan]

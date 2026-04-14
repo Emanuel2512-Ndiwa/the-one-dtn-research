@@ -1,0 +1,138 @@
+## ============================================================
+## File A: epidemic_cfg.txt
+## Konfigurasi Simulasi DTN - Routing Protocol: EpidemicRouter
+## Skenario: Prophet_perbandingan
+## Waktu Simulasi: 43200 detik (12 jam)
+## ============================================================
+
+Scenario.name = epidemic_Mofo_Bufer_Test
+Scenario.simulateConnections = true
+Scenario.updateInterval = 0.1
+Scenario.endTime = 43200
+
+## ------ INTERFACE RADIO ------
+## btInterface: Bluetooth, jarak pendek (20m), kecepatan moderat
+btInterface.type = SimpleBroadcastInterface
+btInterface.transmitSpeed = 250k
+btInterface.transmitRange = 20
+
+## highspeedInterface: WiFi infrastruktur, jarak panjang, kecepatan tinggi
+highspeedInterface.type = SimpleBroadcastInterface
+highspeedInterface.transmitSpeed = 10M
+highspeedInterface.transmitRange = 1000
+
+## ------ TOPOLOGI HOST ------
+## Total 6 group dengan karakteristik mobilitas berbeda
+Scenario.nrofHostGroups = 6
+
+## === DEFAULT SEMUA GROUP ===
+## Router: EpidemicRouter -- banjir pesan ke semua tetangga
+## Epidemic: simpel, coverage tinggi, tapi overhead besar
+Group.movementModel = ShortestPathMapBasedMovement
+Group.router = mesaggeSchedulle
+Group.bufferSize = 5M
+Group.waitTime = 60, 300
+Group.nrofInterfaces = 1
+Group.interface1 = btInterface
+Group.speed = 0.5, 1.5
+Group.msgTtl = 60
+Group.nrofHosts = 40
+
+## === GROUP 1: Pejalan Kaki ===
+Group1.groupID = p
+
+## === GROUP 2: Pengendara ===
+## okMaps=1 -> hanya jalan kendaraan
+Group2.groupID = c
+Group2.okMaps = 1
+Group2.speed = 2.7, 13.9
+
+## === GROUP 3: Pejalan Kaki Biasa ===
+Group3.groupID = w
+
+## === GROUP 4: Tram Rute 3 ===
+## Buffer kecil, dua interface (BT + Highspeed)
+Group4.groupID = t
+Group4.bufferSize = 5M
+Group4.movementModel = MapRouteMovement
+Group4.routeFile = data/tram3.wkt
+Group4.routeType = 1
+Group4.waitTime = 10, 30
+Group4.speed = 7, 10
+Group4.nrofHosts = 2
+Group4.nrofInterfaces = 2
+Group4.interface1 = btInterface
+Group4.interface2 = highspeedInterface
+
+## === GROUP 5: Tram Rute 4 ===
+Group5.groupID = t
+Group5.bufferSize = 50M
+Group5.movementModel = MapRouteMovement
+Group5.routeFile = data/tram4.wkt
+Group5.routeType = 2
+Group5.waitTime = 10, 30
+Group5.speed = 7, 10
+Group5.nrofHosts = 2
+
+## === GROUP 6: Tram Rute 10 ===
+Group6.groupID = t
+Group6.bufferSize = 50M
+Group6.movementModel = MapRouteMovement
+Group6.routeFile = data/tram10.wkt
+Group6.routeType = 2
+Group6.waitTime = 10, 30
+Group6.speed = 7, 10
+Group6.nrofHosts = 2
+
+## ------ PEMBANGKIT PESAN ------
+## MessageEventGenerator: membuat pesan antar node secara acak
+## interval 25-35 detik = ~1 pesan per 30 detik rata-rata
+## ukuran 500KB-2MB (realistis untuk file DTN)
+Events.nrof = 1
+Events1.class = MessageEventGenerator
+Events1.interval = 25, 35
+Events1.size = 500k, 2M
+Events1.hosts = 0, 126
+Events1.prefix = E
+
+## ------ MODEL PERGERAKAN ------
+## rngSeed=1: seed yang sama untuk kedua skenario -> fairness
+## worldSize: peta Helsinki 4500x3400 meter
+## warmup=1000: 1000 detik awal diabaikan dari statistik
+MovementModel.rngSeed = 1
+MovementModel.worldSize = 4500, 3400
+MovementModel.warmup = 1000
+
+## ------ PETA Helsinki ------
+MapBasedMovement.nrofMapFiles = 4
+MapBasedMovement.mapFile1 = data/roads.wkt
+MapBasedMovement.mapFile2 = data/main_roads.wkt
+MapBasedMovement.mapFile3 = data/pedestrian_paths.wkt
+MapBasedMovement.mapFile4 = data/shops.wkt
+
+## ------ REPORT ------
+## MessageStatsReport: metrik utama (delivery, overhead, latency)
+## ContactTimesReport: durasi kontak antar node
+Report.nrofReports = 2
+Report.warmup = 0
+Report.reportDir = reports/
+Report.report1 = MessageStatsReport
+Report.report2 = ContactTimesReport
+
+## ------ ROUTER SETTINGS ------
+## EpidemicRouter tidak punya parameter khusus
+## ProphetRouter.secondsInTimeUnit=30 -> interval aging delivery probability
+ProphetRouter.secondsInTimeUnit = 30
+SprayAndWaitRouter.nrofCopies = 6
+SprayAndWaitRouter.binaryMode = true
+
+## ------ OPTIMASI ENGINE ------
+Optimization.cellSizeMult = 5
+Optimization.randomizeUpdateOrder = true
+
+## ------ GUI ------
+GUI.UnderlayImage.fileName = data/helsinki_underlay.png
+GUI.UnderlayImage.offset = 64, 20
+GUI.UnderlayImage.scale = 4.75
+GUI.UnderlayImage.rotate = -0.015
+GUI.EventLogPanel.nrofEvents = 100

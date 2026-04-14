@@ -1,0 +1,104 @@
+<html xmlns:o='urn:schemas-microsoft-com:office:office' xmlns:w='urn:schemas-microsoft-com:office:word' xmlns='http://www.w3.org/TR/REC-html40'>
+<head>
+    <meta charset="utf-8">
+    <title>Laporan KTP</title>
+    <style>
+        body { font-family: 'Times New Roman', serif; font-size: 12pt; line-height: 1.5; margin: 2in 1in 1in 1in; }
+        h1 { font-size: 16pt; font-weight: bold; text-align: center; }
+        h2 { font-size: 14pt; font-weight: bold; }
+        .cover { text-align: center; margin-top: 100px; page-break-after: always; }
+        .cover p { margin: 10px 0; }
+        .photo-placeholder { border: 1px solid #000; width: 150px; height: 200px; margin: 20px auto; display: flex; align-items: center; justify-content: center; }
+        .toc { page-break-after: always; }
+        .toc a { text-decoration: none; color: black; }
+        a { color: black; text-decoration: none; }
+    </style>
+</head>
+<body>
+
+    <!-- A. Cover -->
+    <div class="cover" id="cover">
+        <h1>LAPORAN ANALISIS SISTEM</h1>
+        <br><br><br>
+        <p><strong>Judul Kasus:</strong> Sistem Pembuatan KTP (Kartu Tanda Penduduk)</p>
+        <br><br>
+        <div class="photo-placeholder">
+            <i>[Tempat Pas Photo]</i>
+        </div>
+        <br><br><br>
+        <p><strong>Oleh:</strong></p>
+        <p><strong>Nama:</strong> JOEWEI TAPANA PUGA</p>
+        <p><strong>NIM:</strong> 231110094</p>
+        <br><br><br>
+        <p><strong>Tugas Analisis dan Rekayasa Perangkat Lunak</strong></p>
+    </div>
+
+    <!-- B. Daftar Isi -->
+    <div class="toc" id="daftar-isi">
+        <h1>DAFTAR ISI</h1>
+        <ul style="list-style-type:none;">
+            <li><a href="#cover">Bagian A. Cover</a></li>
+            <li><a href="#daftar-isi">Bagian B. Daftar Isi</a></li>
+            <li><a href="#kasus">Bagian C. Kasus Yang Dipilih</a></li>
+            <li><a href="#identifikasi">Bagian D. Identifikasi Masalah</a></li>
+            <li><a href="#analisis">Bagian E. Analisis Masalah</a></li>
+            <li><a href="#data">Bagian F. Data (Analisis Kebutuhan)</a></li>
+        </ul>
+    </div>
+
+    <!-- C. Kasus Yang Dipilih -->
+    <div id="kasus">
+        <h2>C. Kasus Yang Dipilih</h2>
+        <p>Kasus yang dipilih dalam laporan ini adalah proses sistem pengajuan, pendataan, dan pembuatan Kartu Tanda Penduduk (KTP) mulai dari tingkat warga hingga Dinas Kependudukan dan Pencatatan Sipil (Disdukcapil).</p>
+    </div>
+
+    <!-- D. Identifikasi Masalah -->
+    <div id="identifikasi">
+        <h2>D. Identifikasi Masalah (Identify)</h2>
+        <p>Berdasarkan studi kasus sistem pembuatan KTP yang berjalan (Understand), dilakukan identifikasi permasalahan sebagai berikut:</p>
+        <ul>
+            <li><strong>Proses Manual Tersendat:</strong> Pengumpulan data yang masih mengandalkan rekapitulasi surat pengantar fisik dari RT/RW rentan hilang, rusak, atau terselip, mengakibatkan keterlambatan pelayanan.</li>
+            <li><strong>Redundansi Data:</strong> Ditemukan kemungkinan adanya data ganda (duplikat) karena sinkronisasi antara tingkat kelurahan dan dinas kependudukan pusat tidak bersifat real-time.</li>
+            <li><strong>Waktu Tunggu Lama:</strong> Pemohon (warga) mengalami antrean cukup panjang serta kepastian waktu selesai pencetakan KTP fisik tidak terprediksi secara akurat.</li>
+        </ul>
+        <p><em>Referensi: Mahyuzir (1997) menyebutkan bahwa tahap awal rekayasa perangkat lunak adalah mengidentifikasi masalah dari sistem yang berjalan sebelum membangun sistem baru.</em></p>
+    </div>
+
+    <!-- E. Analisis Masalah -->
+    <div id="analisis">
+        <h2>E. Analisis Masalah (Analyze)</h2>
+        <p>Dalam fase <em>Understand</em> (memahami kerja sistem saat ini), warga masih perlu meminta pengantar RT/RW, dibawa ke Kelurahan untuk dibuatkan form, lalu ke Kecamatan/Disdukcapil untuk difoto dan sidik jari. Menurut <strong>Tavri D. Mahyuzir, “Pengantar Rekayasa Perangkat Lunak” (1997)</strong>, analis sistem perlu menentukan lingkup dari sistem yang baru dan memperoleh informasi sebanyak-banyaknya dari 1) Sistem yang berjalan, 2) Sumber internal, dan 3) Sumber eksternal.</p>
+        <p>Berdasarkan sumber tersebut, hasil <em>Analyze</em> menunjukkan bahwa sistem memerlukan:</p>
+        <ol>
+            <li><strong>Digitalisasi Alur (Workflow):</strong> Data warga harus langsung disimpan ke satu basis data terpusat mulai dari operator Kecamatan untuk meminimalisir input berulang dan redundansi.</li>
+            <li><strong>Penggunaan Unique ID (NIK) dengan Biometrik:</strong> Pemanfaatan sidik jari maupun iris mata (sebagai sumber internal / eksternal perekaman biometrik) untuk memastikan NIK mutlak tunggal bagi tiap warga negara, sehingga memecahkan masalah keakuratan identitas.</li>
+            <li><strong>Laporan Hasil Analisis (Report):</strong> Sistem usulan harus memiliki laporan status pengajuan untuk memperjelas dan memecahkan kebingungan di sisi warga terkait progres pendaftaran KTP mereka.</li>
+        </ol>
+    </div>
+
+    <!-- F. Data (Analisis Kebutuhan) -->
+    <div id="data">
+        <h2>F. Data (Analisis Kebutuhan)</h2>
+        <p>Sesuai dengan referensi dari Mahyuzir (1997), seorang analis sistem perlu menjawab beberapa pertanyaan khusus untuk menentukan ruang lingkup data kependudukan. Berikut adalah analisis terkait 6 pertanyaan dasar:</p>
+        
+        <p><strong>1. Informasi apa yang dibutuhkan?</strong></p>
+        <p>Informasi yang dibutuhkan meliputi data demografis warga (Nama Lengkap, Tempat dan Tanggal Lahir, NIK, Jenis Kelamin, Agama, Status Perkawinan, Pekerjaan, Alamat, Golongan Darah), data biometrik (pas foto, sidik jari, iris mata), dan tanda tangan digital, serta dokumen persyaratan pendukung (Kartu Keluarga lama/Surat pengantar).</p>
+        
+        <p><strong>2. Siapa yang membutuhkan?</strong></p>
+        <p>Pihak yang membutuhkan meliputi warga (sebagai subjek KTP), pihak Disdukcapil (sebagai lembaga verifikator dan pencetak), Kecamatan/Kelurahan (untuk pendataan warganya), serta institusi eksternal (bank, kepolisian, instansi swasta) yang membutuhkan validasi identitas.</p>
+        
+        <p><strong>3. Kapan dibutuhkan?</strong></p>
+        <p>Data tersebut dibutuhkan pada saat pendaftaran awal (ketika warga berusia 17 tahun atau pertama kali mendaftar), saat melakukan validasi atau perubahan status kependudukan (pernikahan, perbaikan identitas), pergantian KTP hilang, hingga sinkronisasi data kependudukan dalam skala nasional.</p>
+        
+        <p><strong>4. Dalam bentuk apa dibutuhkannya?</strong></p>
+        <p>Data dibutuhkan dalam dua bentuk: <strong>Digital</strong> (data tersimpan dalam database berupa teks, blob terenkripsi untuk biometrik/foto, dan chip elektronik di dalam kartu logis) serta bentuk <strong>Fisik</strong> (berupa blangko cetak KTP yang dapat dibawa secara portabel oleh warga).</p>
+        
+        <p><strong>5. Dari mana asalnya informasi?</strong></p>
+        <p>Sumber informasi berasal dari pelaporan mandiri dari warga pemohon (surat/bukti KK asal), data hasil rekam khusus (alat <i>fingerprint scanner</i>, kamera dari loket pendaftaran), serta pengesahan dari sistem berjalan (catatan status perkawinan dari lembaga keagamaan/negara).</p>
+        
+        <p><strong>6. Kapan dan bagaimana dikumpulkannya?</strong></p>
+        <p>Data dikumpulkan secara langsung ketika warga datang secara fisik (<i>on the spot</i>) ke kantor administrasi seperti Kantor Kecamatan, Kantor Kelurahan, atau gerai Disdukcapil dalam tahapan layanan kependudukan. Metode atau "bagaimana"-nya adalah warga menyerahkan formulir pra-syarat, kemudian petugas melakukan input ke aplikasi pendaftaran (<i>entry data</i>), diikuti tahapan rekam foto wajah dan sidik jari di perangkat (<i>hardware</i>) yang terintegrasi langsung dengan server pusat secara aktual (<i>real-time</i>).</p>
+    </div>
+
+</body>
+</html>
